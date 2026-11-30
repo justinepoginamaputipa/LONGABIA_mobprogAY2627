@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
+import '../constants.dart';
 import 'custom_text.dart';
 import 'post_actions.dart';
 import 'profile_avatar.dart';
@@ -13,6 +14,7 @@ class NewsFeedCard extends StatelessWidget {
   final int numOfComments;
   final String? imagePath; // null = no image
   final String? profileImage; // null = initials avatar
+  final bool hasPlaceholder; // no image, but show a placeholder box
 
   const NewsFeedCard({
     super.key,
@@ -23,6 +25,7 @@ class NewsFeedCard extends StatelessWidget {
     this.numOfComments = 0,
     this.imagePath,
     this.profileImage,
+    this.hasPlaceholder = false,
   });
 
   bool get hasImage => imagePath != null;
@@ -88,11 +91,18 @@ class NewsFeedCard extends StatelessWidget {
                   width: double.infinity,
                   height: ScreenUtil().setHeight(250),
                   fit: BoxFit.cover,
+                  cacheWidth: 800, // load big images at screen size
                   errorBuilder: (context, error, stackTrace) => SizedBox(
                     height: ScreenUtil().setHeight(250),
                     child: const Placeholder(),
                   ),
                 ),
+              ),
+              SizedBox(height: ScreenUtil().setHeight(5)),
+            ] else if (hasPlaceholder) ...[
+              SizedBox(
+                height: ScreenUtil().setHeight(200),
+                child: const Placeholder(color: APP_LIGHT_PRIMARY),
               ),
               SizedBox(height: ScreenUtil().setHeight(5)),
             ],

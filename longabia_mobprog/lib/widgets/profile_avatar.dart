@@ -27,13 +27,13 @@ class ProfileAvatar extends StatelessWidget {
     final double r = ScreenUtil().setSp(radius);
     return CircleAvatar(
       radius: r,
-      backgroundColor: FB_LIGHT_PRIMARY,
+      backgroundColor: APP_LIGHT_PRIMARY,
       backgroundImage: imagePath != null ? AssetImage(imagePath!) : null,
       child: imagePath == null
           ? CustomFont(
               text: _initials,
               fontSize: r * 0.8,
-              color: FB_DARK_PRIMARY,
+              color: APP_DARK_PRIMARY,
               fontWeight: FontWeight.bold,
             )
           : null,

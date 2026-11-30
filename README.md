@@ -12,3 +12,24 @@ For the image, I changed the `hasImage` true/false in `newsfeed_card.dart` into 
 For the profile picture, I made a separate `ProfileAvatar` widget using `CircleAvatar`. It shows the user's photo if there is one, and if there's none, it shows their initials instead.
 
 Lastly, I moved the Like, Comment and Share buttons into their own widget called `PostActions`, and each button uses a reusable `ActionButton` widget. Tapping Like turns it blue and adds one to the count. If you long-press Like, a small picker shows up with Like, Love and Haha reactions, and the button changes to whichever one you pick.
+
+## Lab Activity 2: List Widgets
+
+**Discussion:**
+To keep the posts and notifications manageable, I moved all the sample data into one file, `data/dummy_data.dart`. It has a `Post` class and an `AppNotification` class, plus a list of 10 posts and a list of 20 notifications. The screens don't hardcode any cards anymore. `NewsFeedScreen` uses `ListView.builder` and `NotificationScreen` uses `ListView.separated`, and both just loop over the list. The builder only creates the items that are visible on screen, so it stays fast even with more data. If I want to add a post or a notification, I only add one entry to the list.
+
+**Enhancement 1 – Dynamic posts:** Each post has its own number of likes and comments. For the date, every post has a `daysAgo` value, and the app subtracts it from today's date. A small `formatPostDate` function turns it into "Today", "Yesterday" or something like "November 27", so the dates stay correct whenever the app runs. For images there are three cases: a post with an `imagePath` shows the picture, a post with `hasPlaceholder: true` shows a `Placeholder` box, and a post with neither shows only text.
+
+**Enhancement 2 – Dynamic AppBar title:** `HomeScreen` keeps a list of titles, one per page, and picks one with `_selectedIndex`. On Home it shows the app name in the Klavika logo font. On the other pages it shows the page name, and the Friends and Notifications titles also show the count, e.g. "Notifications (20)", which is computed from the list length.
+
+**Enhancement 3 – More BottomNavigationBarItems:** I added Friends and Profile, so there are now 4 tabs: Home, Friends, Notifications and Profile. Each tab has its own screen inside the `PageView`.
+
+**Enhancement 4 – App name:** I renamed the app to **tropahan** (from "tropa", Filipino slang for a group of friends), both in the AppBar and in `main.dart`.
+
+**Enhancement 5 – Color palette:** I picked one of the palettes from the sample color palettes link given in the lab instructions (the Uxintace palette) and used it to replace the Facebook blue. It has six colors: #03122F (midnight navy) for titles and icons, #19305C (navy) as the main color for the logo, selected tab and Like button, #413B61 (dusky purple) as the secondary color, #AE7DAC (soft plum) for avatars and placeholders, #F3DADF (blush pink) for the background, and #F1916D (coral) as the accent for buttons. I put all of them in `constants.dart` and renamed the constants from `FB_` to `APP_` so they're no longer tied to Facebook.
+
+**Challenges:**
+- Flutter already has a class called `Notification`, so my widget clashed with it. I fixed this by importing my file with `as notif` and using `notif.Notification`.
+- A long notification description overflowed the row. I wrapped the text column in `Expanded` so the text wraps.
+- With 4 bottom nav items, `BottomNavigationBar` switches to "shifting" mode and the icons turn white. Setting `type: BottomNavigationBarType.fixed` fixed it.
+- Hardcoded dates like "October 11" go out of date, so I compute each date from `daysAgo` instead.

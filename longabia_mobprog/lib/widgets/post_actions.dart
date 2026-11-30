@@ -13,7 +13,7 @@ class ReactionStyle {
 }
 
 const Map<Reaction, ReactionStyle> reactionStyles = {
-  Reaction.like: ReactionStyle(Icons.thumb_up, 'Like', FB_PRIMARY),
+  Reaction.like: ReactionStyle(Icons.thumb_up, 'Like', APP_PRIMARY),
   Reaction.love: ReactionStyle(Icons.favorite, 'Love', Color(0xFFF33E58)),
   Reaction.haha: ReactionStyle(Icons.emoji_emotions, 'Haha', Color(0xFFF7B125)),
 };
