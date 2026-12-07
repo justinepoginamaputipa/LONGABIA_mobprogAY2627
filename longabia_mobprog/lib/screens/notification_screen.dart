@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../data/dummy_data.dart';
-import '../widgets/notification.dart' as notif;
+import '../widgets/custom_info.dart';
 
 class NotificationScreen extends StatefulWidget {
   const NotificationScreen({super.key});
@@ -22,11 +22,12 @@ class _NotificationScreenState extends State<NotificationScreen> {
         separatorBuilder: (context, index) => const Divider(height: 1),
         itemBuilder: (context, index) {
           final item = notifications[index];
-          return notif.Notification(
+          return CustomInformation(
             name: item.name,
             post: item.post,
             description: item.description,
             time: item.time,
+            imageUrl: avatarOf(item.name), // asset, network or '' (initials)
           );
         },
       ),

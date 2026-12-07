@@ -75,13 +75,13 @@ class _PostActionsState extends State<PostActions> {
             const ReactionBubble(reaction: Reaction.love),
             const ReactionBubble(reaction: Reaction.haha),
             SizedBox(width: ScreenUtil().setWidth(5)),
-            CustomFont(
+            CustomText(
               text: '$_totalReactions',
               fontSize: ScreenUtil().setSp(12),
               color: Colors.grey,
             ),
             const Spacer(),
-            CustomFont(
+            CustomText(
               text: '${widget.numOfComments} Comments',
               fontSize: ScreenUtil().setSp(12),
               color: Colors.grey,
@@ -214,7 +214,7 @@ class ActionButton extends StatelessWidget {
           children: [
             Icon(icon, color: color, size: ScreenUtil().setSp(18)),
             SizedBox(width: ScreenUtil().setWidth(5)),
-            CustomFont(
+            CustomText(
               text: label,
               fontSize: ScreenUtil().setSp(12),
               color: color,

@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
-class CustomFont extends StatelessWidget {
-  const CustomFont({
+class CustomText extends StatelessWidget {
+  const CustomText({
     super.key,
     required this.text,
     required this.fontSize,

@@ -2,8 +2,13 @@
 
 import 'package:flutter/material.dart';
 
-// App name (Enhancement 4)
+// App name (Lab 2 - Enhancement 4)
 const String APP_NAME = 'tropahan';
+
+// The logged-in user (Lab 3 - Enhancement 1)
+const String MY_NAME = 'Justine C. Longabia';
+const String MY_PROFILE_PHOTO = 'assets/images/profile.jpg';
+const String MY_COVER_PHOTO = 'assets/images/background.jpg';
 
 // Color palette (Enhancement 5) - navy, plum, pink and coral palette
 const Color APP_DARK_PRIMARY = Color(0xFF03122F); // midnight navy

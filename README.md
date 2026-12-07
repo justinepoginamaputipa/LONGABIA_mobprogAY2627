@@ -33,3 +33,27 @@ To keep the posts and notifications manageable, I moved all the sample data into
 - A long notification description overflowed the row. I wrapped the text column in `Expanded` so the text wraps.
 - With 4 bottom nav items, `BottomNavigationBar` switches to "shifting" mode and the icons turn white. Setting `type: BottomNavigationBarType.fixed` fixed it.
 - Hardcoded dates like "October 11" go out of date, so I compute each date from `daysAgo` instead.
+
+## Lab Activity 3: Layout Widgets
+
+**Discussion:**
+For this lab I added a Profile screen. I renamed `newsfeed_card.dart` to `post_card.dart` and `notification.dart` to `custom_info.dart` since they're not just for the newsfeed and notifications anymore. I also added `custom_button.dart`, which can be an elevated, outlined or text button, and I used it for the Follow and Message buttons.
+
+**How I integrated the widgets into another screen:** The profile has a `TabBar` with Posts, About and Photos, and each tab has its own method. Instead of making new widgets, I reused the ones I already had: the Posts tab uses `PostCard` (same as the newsfeed), the About tab uses `CustomInformation` (same as the notifications), and the pictures use my `AppImage` and `ProfileAvatar` widgets. Everything still gets its data from `data/dummy_data.dart`.
+
+**Enhancement 1 – My name and images:** The profile shows my name from `MY_NAME` in `constants.dart`. I made an `AppImage` widget that uses `Image.network` if the value starts with `http`, `Image.asset` if it's a file path, and shows a fallback if it's empty or fails to load. Profile pictures fall back to initials and post images fall back to a `Placeholder`.
+
+**Enhancement 2 – Followers and following:** I set `myFollowers` and `myFollowing` to 1,000, and a `formatCount` function shows them as "1K".
+
+**Enhancement 3 – Wall posts:** The Posts tab reuses `PostCard` and only shows posts where `userName == MY_NAME`.
+
+**Enhancement 4 – About tab:** It shows rows about me using `CustomInformation`: my school (with a photo of the NU building), where I live, my interests and my birthday. I added an optional `icon` so a row can show an icon instead of a picture.
+
+**Enhancement 5 – Photos tab:** I used `GridView.count` with 3 columns for my photos. Most are assets, two are from the internet, and one is empty to show the fallback. Tapping a photo opens it bigger.
+
+**Challenges:**
+- The starter code put the `TabBarView` in a box that was 2000 pixels tall, so I could scroll forever into empty space. I fixed it by saving the selected tab with `setState` and only showing that tab, and I gave the `GridView` `shrinkWrap: true`.
+- Facebook photo links didn't work with `Image.network`, so I saved my photos in `assets/images` instead.
+- After renaming files, hot reload didn't pick up the changes, so I had to stop and run the app again.
+
+**AI use:** I used Claude (an AI assistant) as a coding helper for this lab, mainly to plan the structure and write parts of the code. I chose and customized the content myself (my name, About details, follower counts, photos and posts), ran and tested the app on the emulator, and took all the screenshots.

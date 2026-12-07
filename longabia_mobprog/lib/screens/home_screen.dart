@@ -24,7 +24,7 @@ class _HomeScreenState extends State<HomeScreen> {
         APP_NAME,
         'Friends (${friendNames.length})',
         'Notifications (${notifications.length})',
-        'Profile',
+        MY_NAME, // profile tab shows the user's name
       ];
 
   @override
@@ -43,7 +43,7 @@ class _HomeScreenState extends State<HomeScreen> {
         surfaceTintColor: Colors.white,
         shadowColor: APP_LIGHT_PRIMARY,
         elevation: 2,
-        title: CustomFont(
+        title: CustomText(
           text: _titles[_selectedIndex],
           fontSize: ScreenUtil().setSp(isHome ? 26 : 22),
           color: isHome ? APP_PRIMARY : APP_DARK_PRIMARY,

@@ -2,33 +2,33 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import '../constants.dart';
+import 'app_image.dart';
 import 'custom_text.dart';
 import 'post_actions.dart';
 import 'profile_avatar.dart';
 
-class NewsFeedCard extends StatelessWidget {
+class PostCard extends StatelessWidget {
   final String userName;
   final String postContent;
   final String date;
   final int numOfLikes;
   final int numOfComments;
-  final String? imagePath; // null = no image
-  final String? profileImage; // null = initials avatar
-  final bool hasPlaceholder; // no image, but show a placeholder box
+  // Enhancement 1: these can be an asset path or a network URL.
+  final String? imageUrl; // null = no image, '' = placeholder fallback
+  final String? profileImageUrl; // empty = initials avatar
 
-  const NewsFeedCard({
+  const PostCard({
     super.key,
     required this.userName,
     required this.postContent,
     required this.date,
     this.numOfLikes = 0,
     this.numOfComments = 0,
-    this.imagePath,
-    this.profileImage,
-    this.hasPlaceholder = false,
+    this.imageUrl,
+    this.profileImageUrl,
   });
 
-  bool get hasImage => imagePath != null;
+  bool get hasImage => imageUrl != null;
 
   @override
   Widget build(BuildContext context) {
@@ -42,12 +42,12 @@ class NewsFeedCard extends StatelessWidget {
             // Header
             Row(
               children: [
-                ProfileAvatar(name: userName, imagePath: profileImage),
+                ProfileAvatar(name: userName, imageUrl: profileImageUrl),
                 SizedBox(width: ScreenUtil().setWidth(10)),
                 Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    CustomFont(
+                    CustomText(
                       text: userName,
                       fontSize: ScreenUtil().setSp(15),
                       color: Colors.black,
@@ -55,7 +55,7 @@ class NewsFeedCard extends StatelessWidget {
                     ),
                     Row(
                       children: [
-                        CustomFont(
+                        CustomText(
                           text: date,
                           fontSize: ScreenUtil().setSp(12),
                           color: Colors.grey,
@@ -76,33 +76,25 @@ class NewsFeedCard extends StatelessWidget {
             ),
             SizedBox(height: ScreenUtil().setHeight(5)),
             // Post Content
-            CustomFont(
+            CustomText(
               text: postContent,
               fontSize: ScreenUtil().setSp(12),
               color: Colors.black,
             ),
             SizedBox(height: ScreenUtil().setHeight(5)),
-            // Image (only if the post has one)
+            // Image: network, asset, or placeholder when empty / broken
             if (hasImage) ...[
               ClipRRect(
                 borderRadius: BorderRadius.circular(ScreenUtil().setSp(8)),
-                child: Image.asset(
-                  imagePath!,
+                child: AppImage(
+                  source: imageUrl,
                   width: double.infinity,
                   height: ScreenUtil().setHeight(250),
-                  fit: BoxFit.cover,
-                  cacheWidth: 800, // load big images at screen size
-                  errorBuilder: (context, error, stackTrace) => SizedBox(
-                    height: ScreenUtil().setHeight(250),
-                    child: const Placeholder(),
+                  fallback: SizedBox(
+                    height: ScreenUtil().setHeight(200),
+                    child: const Placeholder(color: APP_LIGHT_PRIMARY),
                   ),
                 ),
-              ),
-              SizedBox(height: ScreenUtil().setHeight(5)),
-            ] else if (hasPlaceholder) ...[
-              SizedBox(
-                height: ScreenUtil().setHeight(200),
-                child: const Placeholder(color: APP_LIGHT_PRIMARY),
               ),
               SizedBox(height: ScreenUtil().setHeight(5)),
             ],
@@ -111,7 +103,7 @@ class NewsFeedCard extends StatelessWidget {
             // Write a comment
             Row(
               children: [
-                const ProfileAvatar(name: 'Justine Longabia', radius: 14),
+                const ProfileAvatar(name: MY_NAME, imageUrl: MY_PROFILE_PHOTO, radius: 14),
                 SizedBox(width: ScreenUtil().setWidth(10)),
                 Expanded(
                   child: Container(
@@ -129,7 +121,7 @@ class NewsFeedCard extends StatelessWidget {
                         Radius.circular(ScreenUtil().setSp(10)),
                       ),
                     ),
-                    child: CustomFont(
+                    child: CustomText(
                       text: 'Write a comment...',
                       fontSize: ScreenUtil().setSp(11),
                       color: Colors.grey,
@@ -139,7 +131,7 @@ class NewsFeedCard extends StatelessWidget {
               ],
             ),
             SizedBox(height: ScreenUtil().setHeight(10)),
-            CustomFont(
+            CustomText(
               text: 'View comments',
               fontSize: ScreenUtil().setSp(12),
               fontWeight: FontWeight.bold,

@@ -21,14 +21,14 @@ class FriendsScreen extends StatelessWidget {
         itemBuilder: (context, index) {
           final name = friendNames[index];
           return ListTile(
-            leading: ProfileAvatar(name: name, radius: 22),
-            title: CustomFont(
+            leading: ProfileAvatar(name: name, imageUrl: avatarOf(name), radius: 22),
+            title: CustomText(
               text: name,
               fontSize: ScreenUtil().setSp(15),
               color: Colors.black,
               fontWeight: FontWeight.bold,
             ),
-            subtitle: CustomFont(
+            subtitle: CustomText(
               text: '${(index * 3) % 11 + 1} mutual friends',
               fontSize: ScreenUtil().setSp(12),
               color: Colors.grey,
